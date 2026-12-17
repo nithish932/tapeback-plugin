@@ -15,7 +15,7 @@ In Claude Code:
 /plugin install tapeback@tapeback
 ```
 
-Or from your shell: `claude plugin marketplace add nithish932/tapeback-plugin` then `claude plugin install tapeback@tapeback`.
+Or from your shell, sign-in included (it opens your browser): `claude plugin marketplace add nithish932/tapeback-plugin && claude plugin install tapeback@tapeback && claude mcp login plugin:tapeback:tapeback`.
 
 Then run `/mcp`, pick `plugin:tapeback:tapeback`, choose Authenticate and click Allow in the browser. Tokens refresh on their own after that.
 

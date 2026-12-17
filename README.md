@@ -11,6 +11,12 @@ This repo has the agent integrations. They are thin: a pointer to the hosted Tap
 /plugin install tapeback@tapeback
 ```
 
+Then sign in: `/mcp` → `plugin:tapeback:tapeback` → Authenticate. Or all from your shell, sign-in included:
+
+```
+claude plugin marketplace add nithish932/tapeback-plugin && claude plugin install tapeback@tapeback && claude mcp login plugin:tapeback:tapeback
+```
+
 Adds the MCP server, `/tapeback:build`, `bug`, `moment`, `clip`, `recap`, `todos`, `decisions`, `for`, `import`, `ready`, `test` and `join`, plus a `tapeback` skill for the brief workflow. Details: [claude-code/README.md](claude-code/README.md).
 
 **Keep it updated:** `/plugin` → Marketplaces → tapeback → Enable auto-update (off by default for third-party marketplaces). Or run `claude plugin update tapeback@tapeback`. Releases: [github.com/nithish932/tapeback-plugin/releases](https://github.com/nithish932/tapeback-plugin/releases).
