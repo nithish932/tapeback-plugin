@@ -1,0 +1,73 @@
+# Tapeback for Claude Code
+
+Meetings your AI can see. This plugin connects Claude Code to [Tapeback](https://tapeback.in), which records your Google Meet, Zoom, Teams and Webex calls (what was said and what was shown on screen), and adds:
+
+- the Tapeback MCP server (`https://mcp.tapeback.in/mcp`, OAuth sign-in),
+- short `/tapeback:*` commands that fill in your time zone and repo for you,
+- a `tapeback` skill that teaches Claude the brief workflow: find the work, draft briefs, plan, get your approval, prepare, build, test, close the ticket.
+
+## Install
+
+In Claude Code:
+
+```
+/plugin marketplace add nithish932/tapeback-plugin
+/plugin install tapeback@tapeback
+```
+
+Or from your shell: `claude plugin marketplace add nithish932/tapeback-plugin` then `claude plugin install tapeback@tapeback`.
+
+Then run `/mcp`, pick `plugin:tapeback:tapeback`, choose Authenticate and click Allow in the browser. Tokens refresh on their own after that.
+
+## Commands
+
+Every command works with no arguments (sensible default) or with your own words.
+
+| Command | Does | Example |
+| --- | --- | --- |
+| `/tapeback:build` | Build from a call: briefs, plan, approval, build, test | `/tapeback:build the onboarding part of yesterday's sync` |
+| `/tapeback:bug` | Fix a bug shown on a call | `/tapeback:bug the checkout crash Priya showed` |
+| `/tapeback:moment` | See frames plus transcript for part of a call | `/tapeback:moment when they demoed the dashboard` |
+| `/tapeback:clip` | Make an mp4 clip to share | `/tapeback:clip last call 12:40-14:10` |
+| `/tapeback:recap` | Recap calls (TL;DR, walkthrough, decisions and to-dos) | `/tapeback:recap this week, decisions only` |
+| `/tapeback:todos` | Your action items from calls | `/tapeback:todos since monday` |
+| `/tapeback:decisions` | Decision log across calls | `/tapeback:decisions auth` |
+| `/tapeback:for` | Which calls discussed a file, symbol, PR, issue or topic | `/tapeback:for src/billing/invoice.ts` |
+| `/tapeback:import` | Turn Jira, Linear or GitHub tickets into briefs (via your own MCP or CLI) | `/tapeback:import ENG-412 ENG-415` |
+| `/tapeback:ready` | Get approved briefs ready: access, installs, people, reminders | `/tapeback:ready` |
+| `/tapeback:test` | Run the selected tests from a brief's test plan | `/tapeback:test` |
+
+With no arguments, `/tapeback:build` means "build everything from my last call that belongs in this repo".
+
+Each command runs three read-only shell commands to fill in context, pre-approved in its `allowed-tools`: `node -e "console.log(Intl.DateTimeFormat().resolvedOptions().timeZone)"` (falls back to `date +%Z`) and `git remote get-url origin`. The repo is only passed when you're inside a git repo.
+
+The server's own prompts (`/mcp__tapeback__build` and so on) keep working. Plain words work too: "build what Priya showed on yesterday's call".
+
+## What the skill does
+
+The `tapeback` skill loads when you talk about a call, a brief, a recap or your to-dos. It tells Claude to:
+
+- check `check_inbox` at the start of a session and after each brief, to send reminders you queued from the Tapeback board and act on instructions you typed into a brief,
+- treat every piece of work as a brief, with a plan, a "Before you start" checklist, dependencies on people and a testing plan you control,
+- wait for your approval before building, and run only the tests you selected,
+- use your own MCPs and CLIs for GitHub, Jira, Linear, Slack, AWS, Railway, Vercel and the rest (Tapeback has no connectors of its own),
+- keep secrets out of briefs, always pass your time zone, and pass the repo only inside a git repo.
+
+## Troubleshooting
+
+- **You also added Tapeback by hand** (`claude mcp add ... tapeback`). Claude Code matches the two by URL, connects once and prefers the manual entry, so `/mcp` shows `tapeback` instead of `plugin:tapeback:tapeback`. Remove the manual one so the plugin's server is used:
+  `claude mcp remove tapeback` (add `--scope user` or `--scope project` if that's where you added it). The commands work either way.
+- **`needs authentication`**: run `/mcp`, pick the Tapeback server, choose Authenticate again.
+- **A command stops with "Shell command permission check failed"**: a deny rule or managed policy blocks one of the context commands. Use plain words instead ("build from my last call"); Claude will ask for your time zone.
+- **Commands don't appear**: run `/reload-plugins`, or check `/plugin` for errors.
+- **Update**: `/plugin marketplace update tapeback`.
+
+## Develop
+
+```
+claude plugin validate plugins/claude-code
+claude plugin validate .
+claude --plugin-dir plugins/claude-code
+```
+
+Bump `version` in `.claude-plugin/plugin.json` when you change the plugin: installed users stay on the version they have until it changes.

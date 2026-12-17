@@ -1,0 +1,23 @@
+{
+  "name": "tapeback",
+  "description": "Tapeback for Claude Code: meetings your AI can see.",
+  "owner": {
+    "name": "Tapeback",
+    "url": "https://tapeback.in"
+  },
+  "plugins": [
+    {
+      "name": "tapeback",
+      "source": "./claude-code",
+      "description": "Build, fix and test what was said and shown on your calls. Adds the Tapeback MCP server, /tapeback:* commands and the brief workflow skill.",
+      "category": "productivity",
+      "tags": [
+        "meetings",
+        "mcp",
+        "briefs"
+      ],
+      "license": "MIT",
+      "homepage": "https://tapeback.in/developers/docs/connect"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "tapeback": {
+      "type": "http",
+      "url": "https://mcp.tapeback.in/mcp"
+    }
+  }
+}

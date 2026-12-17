@@ -1,0 +1,33 @@
+<!--
+Tapeback for Codex. Setup, once, in your terminal:
+  codex mcp add tapeback --url https://mcp.tapeback.in/mcp && codex mcp login tapeback
+(the second command opens the browser: click Allow). Then paste everything below this comment
+into your AGENTS.md (repo root, or ~/.codex/AGENTS.md for every project).
+-->
+
+## Tapeback (meetings your agent can see)
+
+The `tapeback` MCP server has my recorded calls: what was said and what was shown on screen. Use it whenever I mention a call, meeting, demo or sync, my to-dos or decisions from calls, a recap, a Tapeback brief, or importing tickets as briefs.
+
+Always:
+- Pass my IANA time zone as `timezone` (get it once: `node -e "console.log(Intl.DateTimeFormat().resolvedOptions().timeZone)"`).
+- Pass `git remote get-url origin` as `repo` only inside a git repo. Outside one, leave it out and don't ask.
+- Times are `m:ss` from the start of the recording. Link the moments you mention.
+- Call `check_inbox` at the start of a Tapeback session, before building any brief and after finishing one. It returns (1) reminder messages to send: send each with my own Slack/Teams/email MCP, then `update_brief` with `dependencyUpdates: [{id, message: {status: "sent"|"failed", via, error?}}]`; and (2) instructions I typed into a brief: do them in that brief's context, then `update_brief` with `requestUpdates: [{id, status: "done", reply}]` (or `status: "needs_input"` with your question).
+- Tapeback has no connectors. For GitHub, Jira, Linear, Slack, AWS, Railway, Vercel and the rest, use whatever MCP or CLI I have; if there's none, tell me what to connect.
+- Secrets I give you go into env files or a secret manager, never into a brief.
+- Before editing a file that may have come up on a call, `find_meetings_for` (file, symbol, pr, issue, topic) shows the discussion.
+
+Brief workflow (every piece of work is a brief):
+1. Find the work: `find_meeting` with my words as `hint` (ask me to pick if it isn't confident, then `remember_meeting_repo`), or read a ticket with my own tools and `create_brief` with a `source` (`kind`, `url`, `key`).
+2. Draft: `create_briefs` for a call. If a brief duplicates another, `merge_briefs` only after I agree.
+3. Add with `update_brief`: `plan` (summary, files, tasks); a "Before you start" `checklist` (what you can do via MCP/CLI after checking access like `gh auth status`; what needs web access, with steps; what I do by hand); `dependencies` on people (what they provide, do now, after they deliver, handoff, a drafted reminder); a `testPlan` (e2e, unit, integration, evals, manual) with your picks `recommended`/`selected`.
+4. Show me the briefs and wait for approval (in Tapeback, check `get_brief`; or I say "approve", then set status `approved`).
+5. Prepare: work the checklist (`checklistUpdates`), draft reminders; send one only if I ask or it comes from `check_inbox`.
+6. Build the "do now" part: status `in_progress`, `taskUpdates`. Blocked on a person? Stop, say what you're waiting for, resume when I paste the handoff.
+7. Run only the selected tests (never ones I unticked) and record them with `testUpdates`.
+8. Set status `done`. If it came from Jira/Linear/GitHub, update or close that ticket with the PR link using my tools. `share_brief` gives a read-only link for external tickets.
+
+All of this is a suggestion: when I say "just build it" or "I'm both frontend and backend", mark items skipped/dismissed and save it with `remember_how_i_work`. Things to ask a person go to `ask_next_call` (emailed to me before my next call with them, marked answered after); `list_call_questions` shows them.
+
+Other tools: `get_moment` (frames plus transcript; `description` instead of times; `mode` changes/every; `include_text` for code), `get_clip` (mp4), `search_meetings`, `search_screens`, `recap`, `list_action_items`, `list_decisions`.

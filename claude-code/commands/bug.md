@@ -1,0 +1,24 @@
+---
+description: Fix a bug from a call: watch the repro on screen, find the cause, brief it, fix it after approval
+argument-hint: "[the bug] [which call] [from-to]"
+disable-model-invocation: true
+allowed-tools: Bash(node -e "console.log(Intl.DateTimeFormat().resolvedOptions().timeZone)"), Bash(date +%Z), Bash(git remote get-url origin)
+---
+
+## Context
+
+- Time zone: !`node -e "console.log(Intl.DateTimeFormat().resolvedOptions().timeZone)" 2>/dev/null || date +%Z`
+- Git remote: !`git remote get-url origin 2>/dev/null || echo none`
+- My request: $ARGUMENTS
+
+Pass the time zone as `timezone` to every Tapeback tool that takes one. If it isn't an IANA name like `Asia/Kolkata` (say it's `IST`, blank or "disabled by policy"), work it out from `$TZ`, `/etc/timezone` or `readlink /etc/localtime`, or ask me once. Pass the git remote as `repo` only when it isn't `none`. Outside a git repo, leave `repo` out and don't ask about it.
+
+Start with `check_inbox` and handle what it returns (reminders to send, instructions I typed into a brief) as the `tapeback` skill describes. Follow that skill for the brief workflow.
+
+## Do this
+
+1. **Find the call.** If my request is empty, it means "the bug shown on my last call". Call `find_meeting` with my words as `hint`, plus `timezone` and `repo`. If it isn't confident, ask me to pick, then `remember_meeting_repo` (only inside a repo).
+2. **Brief it.** Call `create_briefs` with `kind: "bug"` (plus `focus`, `from`, `to` if given). Watch the repro with `get_moment` using `mode: "every"` and `interval: 1` around the demo, and `include_text: true` for error messages and code.
+3. **Find the cause** in this repo. Call `update_brief`: repro steps and likely cause in `plan.summary`, files in `plan.files`, fix steps in `plan.tasks`, plus the `checklist`, any `dependencies` and a `testPlan` (recommend a regression test that reproduces the bug first).
+4. **Show me the brief and wait for approval**, in Tapeback (`get_brief`) or me saying "approve".
+5. **Fix it**: status `in_progress`, tick tasks with `taskUpdates`, run the selected tests, record them with `testUpdates`, then status `done`. Offer a `get_clip` link of the repro for the PR description. If the bug came from a ticket, update it with my own tools.
