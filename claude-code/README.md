@@ -39,6 +39,7 @@ Every command works with no arguments (sensible default) or with your own words.
 | `/tapeback:clip` | Make an mp4 clip to share | `/tapeback:clip last call 12:40-14:10` |
 | `/tapeback:recap` | Recap calls (TL;DR, walkthrough, decisions and to-dos) | `/tapeback:recap this week, decisions only` |
 | `/tapeback:todos` | Your action items from calls | `/tapeback:todos since monday` |
+| `/tapeback:join` | Send the bot to a call that isn't on your calendar | `/tapeback:join https://meet.google.com/abc-defg-hij` |
 | `/tapeback:decisions` | Decision log across calls | `/tapeback:decisions auth` |
 | `/tapeback:for` | Which calls discussed a file, symbol, PR, issue or topic | `/tapeback:for src/billing/invoice.ts` |
 | `/tapeback:import` | Turn Jira, Linear or GitHub tickets into briefs (via your own MCP or CLI) | `/tapeback:import ENG-412 ENG-415` |

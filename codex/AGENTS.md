@@ -17,6 +17,7 @@ Always:
 - Tapeback has no connectors. For GitHub, Jira, Linear, Slack, AWS, Railway, Vercel and the rest, use whatever MCP or CLI I have; if there's none, tell me what to connect.
 - Secrets I give you go into env files or a secret manager, never into a brief.
 - Before editing a file that may have come up on a call, `find_meetings_for` (file, symbol, pr, issue, topic) shows the discussion.
+- "Join my meet" / a pasted Meet, Zoom, Teams or Webex link to record: `join_meeting` with the link, tell me to admit the bot from the lobby, then `meeting_status`. `stop_recording` when I ask.
 
 Brief workflow (every piece of work is a brief):
 1. Find the work: `find_meeting` with my words as `hint` (ask me to pick if it isn't confident, then `remember_meeting_repo`), or read a ticket with my own tools and `create_brief` with a `source` (`kind`, `url`, `key`).

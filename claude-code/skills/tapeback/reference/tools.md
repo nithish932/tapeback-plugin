@@ -12,6 +12,16 @@ Short names. From this plugin they're `mcp__plugin_tapeback_tapeback__<tool>`; f
 | `get_meeting` | `meeting_id` | Title, people, duration, summary, links |
 | `get_transcript` | `meeting_id`, `from?`, `to?` | What was said, with speakers |
 
+## Recording a call now
+
+| Tool | Arguments | Use it for |
+| --- | --- | --- |
+| `join_meeting` | `url`, `title?` | A call that isn't on the calendar: only when the user asks and gives the link. Then tell them to admit the bot from the lobby |
+| `meeting_status` | `meeting_id?` | Joining, waiting in the lobby, recording or done (no id: the current live call) |
+| `stop_recording` | `meeting_id` | Make the bot leave; only when asked |
+
+Without an agent, the user can invite join@tapeback.in from the call ("Add people") or forward the invite there.
+
 ## Moments and clips
 
 | Tool | Arguments | Use it for |
@@ -73,4 +83,4 @@ What to put in `checklist`, `dependencies` and `testPlan`: [brief-prep.md](brief
 ## Resources and prompts
 
 - `tapeback://briefs/{id}/view`: an HTML view of a brief. Render it if you can show HTML; otherwise show text and the review link.
-- The server's own prompts (`/mcp__tapeback__build`, `bug`, `moment`, `clip`, `recap`, `todos`, `for`, `decisions`, `import`, `ready`, `test`) still work. The plugin's `/tapeback:*` commands do the same with the time zone and repo filled in.
+- The server's own prompts (`/mcp__tapeback__build`, `bug`, `moment`, `clip`, `recap`, `todos`, `for`, `decisions`, `import`, `ready`, `test`, `join`) still work. The plugin's `/tapeback:*` commands do the same with the time zone and repo filled in.
