@@ -19,6 +19,14 @@ Or from your shell: `claude plugin marketplace add nithish932/tapeback-plugin` t
 
 Then run `/mcp`, pick `plugin:tapeback:tapeback`, choose Authenticate and click Allow in the browser. Tokens refresh on their own after that.
 
+## Updates
+
+Turn on auto-update so new commands and fixes arrive on their own: run `/plugin`, open **Marketplaces**, pick **tapeback**, choose **Enable auto-update**. Claude Code leaves it off for marketplaces outside its own.
+
+To update by hand: `claude plugin update tapeback@tapeback`, then `/reload-plugins` (or restart Claude Code). If your plugin is behind, Tapeback mentions it once in a session.
+
+The MCP tools and their instructions live on the server, so those are always current, plugin or not.
+
 ## Commands
 
 Every command works with no arguments (sensible default) or with your own words.

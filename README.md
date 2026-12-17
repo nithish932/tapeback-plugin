@@ -13,6 +13,8 @@ This repo has the agent integrations. They are thin: a pointer to the hosted Tap
 
 Adds the MCP server, `/tapeback:build`, `bug`, `moment`, `clip`, `recap`, `todos`, `decisions`, `for`, `import`, `ready` and `test`, plus a `tapeback` skill for the brief workflow. Details: [claude-code/README.md](claude-code/README.md).
 
+**Keep it updated:** `/plugin` → Marketplaces → tapeback → Enable auto-update (off by default for third-party marketplaces). Or run `claude plugin update tapeback@tapeback`. Releases: [github.com/nithish932/tapeback-plugin/releases](https://github.com/nithish932/tapeback-plugin/releases).
+
 ## Codex
 
 ```
@@ -20,7 +22,7 @@ codex mcp add tapeback --url https://mcp.tapeback.in/mcp
 codex mcp login tapeback
 ```
 
-Then paste [codex/AGENTS.md](codex/AGENTS.md) into your `AGENTS.md`.
+Then paste [codex/AGENTS.md](codex/AGENTS.md) into your `AGENTS.md`. It is a copy, so it won't update itself; the Tapeback tools and server instructions it relies on always do.
 
 ## Any other MCP client
 
