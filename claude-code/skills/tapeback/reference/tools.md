@@ -75,6 +75,8 @@ Statuses: `draft` -> `approved` -> `in_progress` -> `done`. Set `approved` only 
 | `checklist` / `checklistUpdates` | Items `{group: agent/web/manual, title, detail?, tool?, check?, setup?, status?, note?}`, then `[{id, status, note?}]` with status `todo`, `ready`, `needs_setup`, `done`, `blocked`, `skipped` |
 | `dependencies` / `dependencyUpdates` | People `{person, role?, needs, doNow[], after[], status?, message?}`, then `[{id, status?, handoff?, message?}]` with status `waiting`, `delivered`, `done`, `dismissed`. After sending a reminder: `message: {status: "sent" or "failed", via, error?}` |
 | `testPlan` / `testUpdates` | Items `{tab: e2e/unit/integration/evals/manual, title, detail?, tool?, recommended?, selected?}`, then `[{id, selected?, status, result?}]` with status `pending`, `passed`, `failed`, `skipped`, `done` |
+| `addIdeas` / `ideaUpdates` | Adds ideas `{type: tip/simpler/alternative/beyond/risk, title, insight, how[]?, tradeoff?, effort?: S/M/L, ask?, sources[{title?, url}]?}`, then `[{id, status}]` with status `new`, `adopted`, `asked`, `dismissed`. When and how: [ideas.md](ideas.md) |
+| `ideasReason` | One line on why you looked deeper on this brief |
 | `source` | `{kind, url?, key?, title?}`: where the brief came from |
 | `requestUpdates` | `[{id, status: "done" or "needs_input", reply}]` for instructions from `check_inbox` |
 
@@ -83,4 +85,4 @@ What to put in `checklist`, `dependencies` and `testPlan`: [brief-prep.md](brief
 ## Resources and prompts
 
 - `tapeback://briefs/{id}/view`: an HTML view of a brief. Render it if you can show HTML; otherwise show text and the review link.
-- The server's own prompts (`/mcp__tapeback__build`, `bug`, `moment`, `clip`, `recap`, `todos`, `for`, `decisions`, `import`, `ready`, `test`, `join`) still work. The plugin's `/tapeback:*` commands do the same with the time zone and repo filled in.
+- The server's own prompts (`/mcp__tapeback__build`, `bug`, `moment`, `clip`, `recap`, `todos`, `for`, `decisions`, `import`, `ideas`, `ready`, `test`, `join`) still work. The plugin's `/tapeback:*` commands do the same with the time zone and repo filled in.

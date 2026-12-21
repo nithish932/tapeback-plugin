@@ -43,6 +43,7 @@ Every command works with no arguments (sensible default) or with your own words.
 | `/tapeback:decisions` | Decision log across calls | `/tapeback:decisions auth` |
 | `/tapeback:for` | Which calls discussed a file, symbol, PR, issue or topic | `/tapeback:for src/billing/invoice.ts` |
 | `/tapeback:import` | Turn Jira, Linear or GitHub tickets into briefs (via your own MCP or CLI) | `/tapeback:import ENG-412 ENG-415` |
+| `/tapeback:ideas` | Research a better or simpler way to do a brief, on the web and against your repo | `/tapeback:ideas the invoice export, something we can ship this week` |
 | `/tapeback:ready` | Get approved briefs ready: access, installs, people, reminders | `/tapeback:ready` |
 | `/tapeback:test` | Run the selected tests from a brief's test plan | `/tapeback:test` |
 
@@ -58,6 +59,7 @@ The `tapeback` skill loads when you talk about a call, a brief, a recap or your 
 
 - check `check_inbox` at the start of a session and after each brief, to send reminders you queued from the Tapeback board and act on instructions you typed into a brief,
 - treat every piece of work as a brief, with a plan, a "Before you start" checklist, dependencies on people and a testing plan you control,
+- suggest a better or simpler approach when a problem deserves it (researched on the web), one small tip when it doesn't, and nothing when there's nothing useful to say,
 - wait for your approval before building, and run only the tests you selected,
 - use your own MCPs and CLIs for GitHub, Jira, Linear, Slack, AWS, Railway, Vercel and the rest (Tapeback has no connectors of its own),
 - keep secrets out of briefs, always pass your time zone, and pass the repo only inside a git repo.

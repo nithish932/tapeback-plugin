@@ -4,7 +4,7 @@
       "type": "http",
       "url": "https://mcp.tapeback.in/mcp",
       "headers": {
-        "X-Tapeback-Plugin": "claude-code/0.1.3"
+        "X-Tapeback-Plugin": "claude-code/0.2.0"
       }
     }
   }

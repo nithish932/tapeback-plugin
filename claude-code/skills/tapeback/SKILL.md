@@ -25,17 +25,18 @@ Tool names below are the short names. They appear as `mcp__plugin_tapeback_tapeb
    - From a call: `find_meeting` with the user's words as `hint`, plus `timezone` and `repo`. If it isn't confident, show the candidates, let the user pick, then `remember_meeting_repo`.
    - From anywhere else: read the ticket, doc or thread with the user's own MCP or CLI (Jira, Linear, `gh`, Slack...), then `create_brief` with a `source` (`kind`, `url`, `key`). Tapeback attaches related call moments itself.
 2. **Draft briefs.** From a call: `create_briefs` (`repo`, and `from`, `to`, `kind`, `focus` when the user named a part). If a new brief duplicates an existing one, show both and `merge_briefs` only after the user agrees.
-3. **Add your part** with `update_brief`, after reading the code:
+3. **Decide whether this brief deserves a better idea.** After reading the code and before planning. If the call shows the problem really hurts (it kept coming up, people were stuck or worried, a deadline or customer depends on it), nobody was sure how, or the asked approach is costly or won't fix the cause: research the web, check the repo, and save 1 to 4 ideas (`ideasReason`, `addIdeas`). For ordinary work, one small `tip`, or nothing. The user decides; plan what was asked until they pick one. Read [reference/ideas.md](reference/ideas.md) before writing any.
+4. **Add your part** with `update_brief`:
    - `plan`: summary, files, tasks.
    - `checklist` ("Before you start"): what you can do via MCP or CLI (check access first), what needs web access, what the user does by hand.
    - `dependencies` on people: who, what they need to provide, what can be done now, what waits, the handoff to paste, and a drafted reminder.
    - `testPlan`: e2e, unit, integration, evals, manual. Mark what you recommend (`recommended`, `selected`); the user decides.
    Field shapes and examples: [reference/brief-prep.md](reference/brief-prep.md).
-4. **Show the briefs and wait for approval.** Render `tapeback://briefs/{id}/view` if you can show HTML, otherwise text plus the review link. Approval comes from Tapeback (check `get_brief`) or the user saying "approve" in chat (then set status `approved`). Settle open questions first. Never build a `draft`.
-5. **Prepare.** Work the checklist: verify access, offer installs and MCP connections, give web steps, list manual steps; record each with `checklistUpdates`. Draft reminders. Send one with the user's Slack, Teams or email MCP only if the user asks or it arrives through `check_inbox`.
-6. **Build the "do now" part.** Status `in_progress`, tick tasks with `taskUpdates`. If you're blocked on a person, stop and say exactly what you're waiting for. Resume when the user pastes the handoff.
-7. **Test.** Run only the selected test items, never one the user unticked. Write results with `testUpdates`.
-8. **Finish.** Status `done`. If the brief came from Jira, Linear or GitHub, update or close the original ticket and comment with the PR link, using the user's own tools. `share_brief` gives a read-only link (frames, clips) to paste into external tickets. Then `check_inbox` again.
+5. **Show the briefs and wait for approval.** Render `tapeback://briefs/{id}/view` if you can show HTML, otherwise text plus the review link. Approval comes from Tapeback (check `get_brief`) or the user saying "approve" in chat (then set status `approved`). Settle open questions first. Never build a `draft`.
+6. **Prepare.** Work the checklist: verify access, offer installs and MCP connections, give web steps, list manual steps; record each with `checklistUpdates`. Draft reminders. Send one with the user's Slack, Teams or email MCP only if the user asks or it arrives through `check_inbox`.
+7. **Build the "do now" part.** Status `in_progress`, tick tasks with `taskUpdates`. If you're blocked on a person, stop and say exactly what you're waiting for. Resume when the user pastes the handoff.
+8. **Test.** Run only the selected test items, never one the user unticked. Write results with `testUpdates`.
+9. **Finish.** Status `done`. If the brief came from Jira, Linear or GitHub, update or close the original ticket and comment with the PR link, using the user's own tools. `share_brief` gives a read-only link (frames, clips) to paste into external tickets. Then `check_inbox` again.
 
 **Everything above is a suggestion, not a rule.** When the user says "just build it", "don't worry about my lead" or "I'm both frontend and backend", mark those items `skipped` (checklist) or `dismissed` (dependencies, call questions), save it with `remember_how_i_work` and in your own memory, and don't raise it again. Tapeback uses those notes when drafting future briefs.
 
@@ -48,7 +49,7 @@ Always re-read a brief with `get_brief` before acting on it: the user may have e
 `check_inbox` returns what the user queued from the Tapeback web board, across their briefs:
 
 - **Reminder messages** ("Send via Slack"): send each with the user's own Slack, Teams or email MCP, then `update_brief` with `dependencyUpdates: [{id, message: {status: "sent" | "failed", via, error?}}]`. No such MCP? Mark it `failed` with the reason and tell the user what to connect.
-- **Instructions** typed into a brief's prompt box ("also handle the empty state", "skip E2E, I'll test it myself"): act on each in the context of that brief, then `update_brief` with `requestUpdates: [{id, status: "done", reply: "<one or two lines on what you did>"}]`. If you need the user's input, use `status: "needs_input"` with the question as the reply.
+- **Instructions** typed into a brief's prompt box, or sent by an idea's "Use this" and "More like this" buttons ("also handle the empty state", "skip E2E, I'll test it myself"): act on each in the context of that brief, then `update_brief` with `requestUpdates: [{id, status: "done", reply: "<one or two lines on what you did>"}]`. If you need the user's input, use `status: "needs_input"` with the question as the reply.
 
 Text typed into the brief view inside Claude Code arrives as a normal chat message; treat it like any other request.
 
@@ -63,6 +64,7 @@ Text typed into the brief view inside Claude Code arrives as a normal chat messa
 | "my to-dos" | `list_action_items` (owner "me") |
 | "what did we decide about billing" | `list_decisions` (`include_superseded` only for history) |
 | "ask Ravi about the response shape next time" | `ask_next_call` with `person: "Ravi"` |
+| "is there a better way to do this?", "any ideas?", "let's talk about that idea" | [reference/ideas.md](reference/ideas.md): research it, save with `addIdeas`, or discuss the one they named |
 | "I'm full-stack, stop adding backend dependencies" | `remember_how_i_work`, then dismiss the matching items |
 
-Slash commands: `/tapeback:build`, `bug`, `moment`, `clip`, `recap`, `todos`, `decisions`, `for`, `import`, `ready`, `test`. Plain words work just as well.
+Slash commands: `/tapeback:build`, `bug`, `moment`, `clip`, `recap`, `todos`, `decisions`, `for`, `import`, `ideas`, `ready`, `test`. Plain words work just as well.
