@@ -19,6 +19,8 @@ Short names. From this plugin they're `mcp__plugin_tapeback_tapeback__<tool>`; f
 | `join_meeting` | `url`, `title?` | A call that isn't on the calendar: only when the user asks and gives the link. Then tell them to admit the bot from the lobby |
 | `meeting_status` | `meeting_id?` | Joining, waiting in the lobby, recording or done (no id: the current live call) |
 | `stop_recording` | `meeting_id` | Make the bot leave; only when asked |
+| `upcoming_meetings` | `limit?` | Upcoming calendar and invite meetings, and whether each will be recorded |
+| `set_recording` | `meeting_id`, `record` (`record`, `skip`, `default`) | "Don't record my 3pm", "make sure you join the board call"; only when asked |
 
 Without an agent, the user can invite join@tapeback.in from the call ("Add people") or forward the invite there.
 
@@ -43,7 +45,11 @@ Without an agent, the user can invite join@tapeback.in from the call ("Add peopl
 | Tool | Arguments | Use it for |
 | --- | --- | --- |
 | `recap` | `scope?` (`last_call`, `meeting`, `today`, `this_week`, `since_last_recap`, `range`, `person`, `repo`), `depth` (`tldr`, `full`, `decisions_todos`), `focus?` (`decisions`, `action_items`, `questions`, `topics`), `meeting_id?`, `from?`/`to?` (dates), `person?`, `repo?`, `timezone?` | No scope from the user: call it without one and offer the options |
-| `list_action_items` | `owner` (`me` default, `anyone`, a name), `status` (`open`, `done`, `all`), `since?`, `meeting_id?`, `repo?`, `timezone?`, `limit?` | To-dos from calls |
+| `list_action_items` | `owner` (`me` default, `anyone`, a name), `status` (`open`, `done`, `all`), `since?`, `meeting_id?`, `repo?`, `limit?` | To-dos from calls, each with its `item_id` |
+| `update_action_item` | `meeting_id`, `item_id`, `done` (default `true`; `false` reopens) | "I sent the deck, tick it off" |
+| `share_meeting` | `meeting_id`, `expires_in_days?` (1, 7, 30), `revoke?` | A public read-only link to a recording; only when asked |
+
+Dates in results are in the user's time zone (saved from the web app, or the `timezone` you pass to `find_meeting`/`recap`).
 
 ## Briefs
 

@@ -62,6 +62,9 @@ Text typed into the brief view inside Claude Code arrives as a normal chat messa
 | "where did we talk about rate limits" | `search_meetings` (said and shown) or `search_screens` (on screen only) |
 | "recap this week" | `recap` (no scope given: call it without one and offer the options) |
 | "my to-dos" | `list_action_items` (owner "me") |
+| "I sent the deck, tick that off" | `update_action_item` with the item's `meeting_id` and `item_id` |
+| "share yesterday's call with Priya" | `share_meeting` (ask about expiry), give them the link |
+| "don't record my 3pm" | `upcoming_meetings`, then `set_recording` with `skip` |
 | "what did we decide about billing" | `list_decisions` (`include_superseded` only for history) |
 | "ask Ravi about the response shape next time" | `ask_next_call` with `person: "Ravi"` |
 | "is there a better way to do this?", "any ideas?", "let's talk about that idea" | [reference/ideas.md](reference/ideas.md): research it, save with `addIdeas`, or discuss the one they named |
