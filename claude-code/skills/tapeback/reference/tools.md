@@ -1,6 +1,6 @@
 # Tapeback tool cheat sheet
 
-Short names. From this plugin they're `mcp__plugin_tapeback_tapeback__<tool>`; from a manual `claude mcp add` they're `mcp__tapeback__<tool>`. Times are `m:ss` (or seconds) from the start of the recording. Dates are ISO (`2026-12-01`). `repo` is the git remote URL or `owner/name`; pass it only inside a git repo. `timezone` is IANA (`Asia/Kolkata`).
+Short names: match any loaded tool ending in them (`mcp__plugin_tapeback_tapeback__…` from this plugin, `mcp__tapeback__…` from `claude mcp add`, `mcp__claude_ai_Tapeback_meetings__…` or similar from a claude.ai connector). Times are `m:ss` (or seconds) from the start of the recording. Dates are ISO (`2026-12-01`). `repo` is the git remote URL or `owner/name`; pass it only inside a git repo. `timezone` is IANA (`Asia/Kolkata`).
 
 ## Meetings
 
@@ -28,7 +28,7 @@ Without an agent, the user can invite join@tapeback.in from the call ("Add peopl
 
 | Tool | Arguments | Use it for |
 | --- | --- | --- |
-| `get_moment` | `meeting_id`, `from?`/`to?` or `description?`, `mode` (`changes` default, `every`, `count`), `interval?` (seconds, for `every`), `count?`, `detail` (`normal`, `high`), `include_text?` | Frames of the screen plus transcript. `every` + `interval: 1` for step by step; `include_text` for code, errors, slides (cheaper than images); `high` for small text. If the result says "More", call again from there |
+| `get_moment` | `meeting_id`, `from?`/`to?` or `description?`, `mode` (`changes` default, `every`, `count`), `interval?` (seconds, for `every`), `count?`, `detail` (`normal`, `high`), `include_text?`, `images?` (`false` = text only) | Frames of the screen plus transcript. `every` + `interval: 1` for step by step; `include_text` for code, errors, slides (cheaper than images); `images: false` for just the text; `high` for small text. If the result says "More", call again from there |
 | `get_clip` | `meeting_id`, `from`, `to` | An mp4 link for people (PRs, tickets, Slack) |
 
 ## Search
@@ -36,7 +36,8 @@ Without an agent, the user can invite join@tapeback.in from the call ("Add peopl
 | Tool | Arguments | Use it for |
 | --- | --- | --- |
 | `search_meetings` | `query`, `person?`, `since?`, `until?`, `platform?`, `meeting_id?`, `limit?` | What was said and shown, by meaning and keywords. Each hit is marked said or shown |
-| `search_screens` | `query`, `kind?` (slides, code, terminal, web_app, ...), `person?`, `since?`, `until?`, `meeting_id?`, `images?`, `limit?` | Only what was on screen, with frames |
+| `search_screens` | `query`, `kind?` (slides, code, terminal, web_app, ...), `person?`, `since?`, `until?`, `meeting_id?`, `images?`, `limit?` | Only what was on screen, with frames. Empty? It says whether the call's screens are fully indexed |
+| `list_links` | `meeting_id`, `query?`, `limit?` | Every web address shown on screen in a call, once each, with when it first appeared and a link to that moment |
 | `find_meetings_for` | `file?`, `symbol?`, `pr?`, `issue?`, `topic?`, `repo?` | Which calls discussed this file, symbol, PR, issue or topic. Returns moments. Good before editing a file |
 | `list_decisions` | `repo?`, `topic?`, `person?`, `since?`, `include_superseded?` | The decision log across calls |
 

@@ -7,7 +7,7 @@ description: Work from the user's recorded calls (Google Meet, Zoom, Teams, Webe
 
 Tapeback records the user's calls: what was said and what was shown on screen. Its MCP server (`tapeback`) gives you meetings, moments (frames plus transcript), clips, search, recaps, to-dos, decisions and **briefs**. Every piece of work is a brief.
 
-Tool names below are the short names. They appear as `mcp__plugin_tapeback_tapeback__<tool>` from this plugin, or `mcp__tapeback__<tool>` if the user added the server by hand. For every tool and its arguments, see [reference/tools.md](reference/tools.md).
+Tool names below are the short names (`find_meeting`, `get_moment`…). The prefix depends on how Tapeback is connected: `mcp__plugin_tapeback_tapeback__` from this plugin, `mcp__tapeback__` when added by hand, `mcp__claude_ai_Tapeback_meetings__` (or similar) from a claude.ai connector. Any tool ending in the short name is Tapeback's; if none is loaded, Tapeback isn't connected in this session. For every tool and its arguments, see [reference/tools.md](reference/tools.md).
 
 ## Always
 
@@ -62,6 +62,7 @@ Text typed into the brief view inside Claude Code arrives as a normal chat messa
 | "where did we talk about rate limits" | `search_meetings` (said and shown) or `search_screens` (on screen only) |
 | "recap this week" | `recap` (no scope given: call it without one and offer the options) |
 | "my to-dos" | `list_action_items` (owner "me") |
+| "what links did I show", "the site from the demo" | `list_links` (with `query` to narrow) |
 | "I sent the deck, tick that off" | `update_action_item` with the item's `meeting_id` and `item_id` |
 | "share yesterday's call with Priya" | `share_meeting` (ask about expiry), give them the link |
 | "don't record my 3pm" | `upcoming_meetings`, then `set_recording` with `skip` |
