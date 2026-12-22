@@ -103,3 +103,12 @@ What to put in `checklist`, `dependencies` and `testPlan`: [brief-prep.md](brief
 | `what_next` | `limit?` | Open outcomes across recent calls |
 
 Ask which tool to use, check before sending or creating anything, and never claim something was sent that wasn't.
+
+## Reminders
+
+| Tool | Arguments | Use it for |
+| --- | --- | --- |
+| `schedule_reminder` | `text`, `when` (`YYYY-MM-DD HH:mm` in the user's zone, or ISO with offset), `timezone?`, `for_person?`, `message?`, `meeting_id?`, `outcome_id?`, `item_id?` | "Remind me Friday…": Tapeback emails the user then. Turn relative days into a date first |
+| `list_reminders` | `status?` (`scheduled`, `sent`, `all`) | What's coming up |
+| `cancel_reminder` | `reminder_id` | When the user asks |
+
