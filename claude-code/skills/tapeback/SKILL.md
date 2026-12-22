@@ -63,6 +63,7 @@ Text typed into the brief view inside Claude Code arrives as a normal chat messa
 | "recap this week" | `recap` (no scope given: call it without one and offer the options) |
 | "my to-dos" | `list_action_items` (owner "me") |
 | "what links did I show", "the site from the demo" | `list_links` (with `query` to narrow) |
+| "do everything from my call", "what do I need to do after the Acme call" | `get_outcomes`, then one outcome at a time (see `/tapeback:do`) |
 | "I sent the deck, tick that off" | `update_action_item` with the item's `meeting_id` and `item_id` |
 | "share yesterday's call with Priya" | `share_meeting` (ask about expiry), give them the link |
 | "don't record my 3pm" | `upcoming_meetings`, then `set_recording` with `skip` |
@@ -71,4 +72,4 @@ Text typed into the brief view inside Claude Code arrives as a normal chat messa
 | "is there a better way to do this?", "any ideas?", "let's talk about that idea" | [reference/ideas.md](reference/ideas.md): research it, save with `addIdeas`, or discuss the one they named |
 | "I'm full-stack, stop adding backend dependencies" | `remember_how_i_work`, then dismiss the matching items |
 
-Slash commands: `/tapeback:build`, `bug`, `moment`, `clip`, `recap`, `todos`, `decisions`, `for`, `import`, `ideas`, `ready`, `test`. Plain words work just as well.
+Slash commands: `/tapeback:build`, `do`, `bug`, `moment`, `clip`, `recap`, `todos`, `decisions`, `for`, `import`, `ideas`, `ready`, `test`. Plain words work just as well.

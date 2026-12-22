@@ -93,3 +93,13 @@ What to put in `checklist`, `dependencies` and `testPlan`: [brief-prep.md](brief
 
 - `tapeback://briefs/{id}/view`: an HTML view of a brief. Render it if you can show HTML; otherwise show text and the review link.
 - The server's own prompts (`/mcp__tapeback__build`, `bug`, `moment`, `clip`, `recap`, `todos`, `for`, `decisions`, `import`, `ideas`, `ready`, `test`, `join`) still work. The plugin's `/tapeback:*` commands do the same with the time zone and repo filled in.
+
+## Outcomes
+
+| Tool | Arguments | Use it for |
+| --- | --- | --- |
+| `get_outcomes` | `meeting_id` | Everything a call needs done (build work, tickets, emails, messages, CRM, deck, diagram, doc, sheet, meeting, reminder, research) with drafts, tool options (`known` = used last time) and what's missing |
+| `update_outcome` | `outcome_id`, `status?`, `via?` (the tool used), `links?`, `note?`, `items?` (`item_id`, `status`, `link`, `edits`) | After the user finishes or skips part of it; `via` teaches Tapeback their tools |
+| `what_next` | `limit?` | Open outcomes across recent calls |
+
+Ask which tool to use, check before sending or creating anything, and never claim something was sent that wasn't.
