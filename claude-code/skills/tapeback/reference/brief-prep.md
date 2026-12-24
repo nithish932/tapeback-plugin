@@ -32,7 +32,7 @@ One entry per person or team the work waits on:
 - **Handoff**: what the user should paste back to you when it arrives (for example "the staging base URL and a test account").
 - **Reminder message**: a short, friendly draft the user can send. Example: "Hi Priya, for the onboarding flow we discussed on Tuesday's call (12:40), could you share the `/invites` response shape? I can stub it until then."
 
-Send a reminder only when the user asks, or when it arrives through `check_inbox` (they clicked "Send via Slack" on the board). Use the user's own Slack, Teams or email MCP, then record it with `dependencyUpdates: [{id, message: {status: "sent" or "failed", via, error?}}]`. If there's no such MCP, show the draft and tell the user what to connect.
+Send a reminder only when the user asks in this chat. One queued from the board (it arrives through `check_inbox` after they clicked "Send via Slack") is shown to them first and sent only after they confirm. Use the user's own Slack, Teams or email MCP, then record it with `dependencyUpdates: [{id, message: {status: "sent" or "failed", via, error?}}]`. If there's no such MCP, show the draft and tell the user what to connect.
 
 Each entry: `{person, role?, needs, doNow: [], after: [], status?, message?}`, where `message` is the reminder text (or `{text, channel}`), saved as a draft. Status is `waiting`, `delivered` or `done`.
 
