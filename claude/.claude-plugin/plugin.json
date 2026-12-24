@@ -18,5 +18,7 @@
     "teams",
     "webex",
     "screen-share"
-  ]
+  ],
+  "privacyPolicyUrl": "https://tapeback.in/privacy",
+  "termsOfServiceUrl": "https://tapeback.in/terms"
 }
