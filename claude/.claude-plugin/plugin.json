@@ -20,5 +20,7 @@
     "screen-share"
   ],
   "privacyPolicyUrl": "https://tapeback.in/privacy",
-  "termsOfServiceUrl": "https://tapeback.in/terms"
+  "termsOfServiceUrl": "https://tapeback.in/terms",
+  "supportUrl": "https://tapeback.in/support",
+  "documentationUrl": "https://tapeback.in/developers"
 }
