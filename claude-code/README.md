@@ -58,6 +58,7 @@ The server's own prompts (`/mcp__tapeback__build` and so on) keep working. Plain
 The `tapeback` skill loads when you talk about a call, a brief, a recap or your to-dos. It tells Claude to:
 
 - check `check_inbox` at the start of a session and after each brief, to send reminders you queued from the Tapeback board and act on instructions you typed into a brief,
+- gather context before making a sheet, document, deck or message from a call: related calls, then the files they mention, opened with your own connectors, asking you once for anything missing,
 - treat every piece of work as a brief, with a plan, a "Before you start" checklist, dependencies on people and a testing plan you control,
 - suggest a better or simpler approach when a problem deserves it (researched on the web), one small tip when it doesn't, and nothing when there's nothing useful to say,
 - wait for your approval before building, and run only the tests you selected,

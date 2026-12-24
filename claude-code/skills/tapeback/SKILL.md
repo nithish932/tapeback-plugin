@@ -1,6 +1,6 @@
 ---
 name: tapeback
-description: Work from the user's recorded calls (Google Meet, Zoom, Teams, Webex) with the Tapeback MCP tools, and run the Tapeback brief workflow. Use when the user mentions a call, meeting, demo or sync ("build what they showed", "fix the bug from yesterday's call", "what did we decide about auth"), their to-dos or decisions from calls, a recap, a Tapeback brief, or importing Jira, Linear or GitHub tickets as briefs. Also use before editing a file that may have been discussed on a call.
+description: Work from the user's recorded calls (Google Meet, Zoom, Teams, Webex) with the Tapeback MCP tools, and run the Tapeback brief workflow. Use when the user mentions a call, meeting, demo or sync ("build what they showed", "fix the bug from yesterday's call", "what did we decide about auth"), their to-dos or decisions from calls, a recap, something to make from a call (a sheet, document, deck or message), a Tapeback brief, or importing Jira, Linear or GitHub tickets as briefs. Also use before editing a file that may have been discussed on a call.
 ---
 
 # Tapeback
@@ -18,6 +18,18 @@ Tool names below are the short names (`find_meeting`, `get_moment`…). The pref
 - **Your own tools for everything external.** Tapeback has no connectors for GitHub, Jira, Linear, Slack, AWS, Cloudflare, Railway, Vercel, Stripe, Figma, Notion, Sentry and so on. Use whatever MCP or CLI the user has. If there is none, tell the user what to connect or what to do by hand.
 - **Secrets** the user hands over go into env files or a secret manager, never into a brief. Secrets on screen come back as `[REDACTED]`; never try to recover them.
 - **Before editing a file** that might have come up on a call, `find_meetings_for` (`file`, `symbol`, `pr`, `issue` or `topic`) can surface the discussion and decisions behind it.
+
+## Making something from a call
+
+For a sheet, document, deck, diagram, research, tickets or a message, gather context before you make anything:
+
+1. **The calls.** Read the call (`get_meeting`, `get_transcript`). Then `pull_references` with `topic` = what you're making and `about` = the people on the call: it collects what was said and shown about it across related calls, and names the files behind it. Read the earlier calls that matter.
+2. **The files Tapeback names.** Open them with the user's connectors (Google Drive, Sheets, Docs, Slides, Gmail, Notion, OneDrive, Slack). Find each by name, read all of it (every tab and page), and look for newer versions: Tapeback only saw the parts that were on screen.
+3. **A connector that isn't connected.** Ask the user to connect it, saying which file it's for and why it matters: Settings → Connectors in claude.ai, or `claude mcp add --transport http <name> <url>` and then `/mcp` to sign in, in Claude Code. A pasted link or an upload works too. If they'd rather go on without it, go on.
+4. **Everything else that's missing.** Ask for it all in one message, together with any connector: documents, links, numbers. If nothing important is missing, don't ask.
+5. **Make the whole thing in one go**, not an outline: a sheet with every row and its formulas, a deck slide by slide, a document with its full text. Never make up a number, date or name that lives in a file you couldn't open: write a [gap] and list the gaps at the end.
+
+End with three short lines written for this call (skip any that would be filler): something you can do now, a curious question about what the call didn't say, and a different angle with why. Making it needs no permission; sending, posting or filing it needs the user's yes.
 
 ## The brief workflow
 
