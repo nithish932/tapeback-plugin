@@ -1,7 +1,7 @@
 {
   "name": "tapeback",
   "displayName": "Tapeback",
-  "version": "0.4.4",
+  "version": "0.4.5",
   "description": "Your Meet, Zoom, Teams and Webex calls in Claude: what was said and shown on screen. Recap calls, pull every reference to a topic, and make what you promised (sheets, docs, decks, follow-ups, tickets) from them.",
   "author": {
     "name": "Tapeback",

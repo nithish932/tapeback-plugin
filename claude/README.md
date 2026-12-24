@@ -12,6 +12,4 @@ Only when you ask:
 - **Deleting and changing:** delete your voice profile, cancel reminders, merge or update briefs, mark outcomes done, and remove calls from collections.
 - **Reminders** are emailed only to you. Tapeback never messages anyone else, and its reading tools change nothing.
 
-The full Claude Code plugin, with `/tapeback:*` commands, is in [`../claude-code`](../claude-code).
-
 Docs: https://tapeback.in/developers/docs/connect · Privacy: https://tapeback.in/privacy · Terms: https://tapeback.in/terms · Support: https://tapeback.in/support
