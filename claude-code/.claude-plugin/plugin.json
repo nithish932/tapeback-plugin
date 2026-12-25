@@ -1,14 +1,14 @@
 {
   "name": "tapeback",
   "displayName": "Tapeback",
-  "version": "0.4.4",
+  "version": "0.4.5",
   "description": "Meetings your AI can see. Build, fix and test what was said and shown on your calls, with short /tapeback:* commands and the Tapeback MCP server.",
   "author": {
     "name": "Tapeback",
     "url": "https://tapeback.in"
   },
   "homepage": "https://tapeback.in/developers/docs/connect",
-  "repository": "https://github.com/nithish932/tapeback-plugin",
+  "repository": "https://github.com/tapeback/plugins",
   "privacyPolicyUrl": "https://tapeback.in/privacy",
   "termsOfServiceUrl": "https://tapeback.in/terms",
   "keywords": [

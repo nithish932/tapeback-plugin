@@ -8,7 +8,7 @@
     "url": "https://tapeback.in"
   },
   "homepage": "https://tapeback.in/developers/docs/connect",
-  "repository": "https://github.com/nithish932/tapeback-plugin",
+  "repository": "https://github.com/tapeback/plugins",
   "license": "MIT",
   "keywords": [
     "meetings",

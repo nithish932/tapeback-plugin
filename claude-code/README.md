@@ -11,11 +11,11 @@ Your AI was on the call. This plugin connects Claude Code to [Tapeback](https://
 In Claude Code:
 
 ```
-/plugin marketplace add nithish932/tapeback-plugin
+/plugin marketplace add tapeback/plugins
 /plugin install tapeback@tapeback
 ```
 
-Or from your shell, sign-in included (it opens your browser): `claude plugin marketplace add nithish932/tapeback-plugin && claude plugin install tapeback@tapeback && claude mcp login plugin:tapeback:tapeback`.
+Or from your shell, sign-in included (it opens your browser): `claude plugin marketplace add tapeback/plugins && claude plugin install tapeback@tapeback && claude mcp login plugin:tapeback:tapeback`.
 
 Then run `/mcp`, pick `plugin:tapeback:tapeback`, choose Authenticate and click Allow in the browser. Tokens refresh on their own after that.
 

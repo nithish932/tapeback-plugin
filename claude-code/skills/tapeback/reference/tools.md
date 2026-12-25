@@ -40,6 +40,7 @@ Without an agent, the user can invite join@tapeback.in from the call ("Add peopl
 | --- | --- | --- |
 | `get_moment` | `meeting_id`, `from?`/`to?` or `description?`, `mode` (`changes` default, `every`, `count`), `interval?` (seconds, for `every`), `count?`, `detail` (`normal`, `high`), `include_text?`, `images?` (`false` = text only) | Frames of the screen plus transcript. `every` + `interval: 1` for step by step; `include_text` for code, errors, slides (cheaper than images); `images: false` for just the text; `high` for small text. If the result says "More", call again from there |
 | `get_clip` | `meeting_id`, `from`, `to` | An mp4 link for people (PRs, tickets, Slack) |
+| `show_moment` | `meeting_id`, then `at?` (times), `from?`/`to?`, `description?`, `screen?` or `person?`; `frames`, `clip`, `clip_seconds` | Frames and a short clip for the user to see or save. Chat apps show a carousel; here the result lists signed links (a day) to open or download |
 
 ## Search
 

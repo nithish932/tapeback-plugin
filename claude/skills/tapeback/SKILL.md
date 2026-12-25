@@ -27,8 +27,9 @@ For a sheet, document, deck, diagram, research, tickets or a message, gather con
 ## Picking the tool
 - Which call: `find_meeting` with the user's words. Most other tools take its meeting id.
 - What happened: `recap`, `get_meeting`, `get_moment`, `search_meetings`, `search_screens`.
+- Seeing or saving part of a call (a person's photo, a slide, a screen, a short clip): `show_moment` puts frames and a clip in a carousel in the chat. `get_moment`'s frames are for you to read; the user doesn't see them.
 - What's left: `get_outcomes` for one call, `what_next` and `list_action_items` across calls, `where_it_stands` with a person or company.
-- Before a call: `prep_next_call`. Checking a claim: `fact_check`. Patterns: `objections`, `customer_patterns`. Thinking it through: `brainstorm`. How it went: `coach_call`.
+- Before a call: `prep_next_call`. Checking a claim: `fact_check`. Patterns: `objections`, `customer_patterns`. Thinking it through: `brainstorm`. How it went: `coach_call`. Interviews and candidates: `debrief_interviews` (evidence by requirement, side by side; the user decides).
 - Writing: `draft_follow_up` right after a call, `draft_document` for documents, `turn_into` for posts and talks, `second_look` to review a draft.
 - Decisions: `record_decision`, `review_decision`, `list_decisions`. Reminders: `schedule_reminder` (emailed only to the user).
 - Tickets from a call: `create_briefs`, then ask where to file them.
