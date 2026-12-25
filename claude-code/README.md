@@ -1,6 +1,6 @@
 # Tapeback for Claude Code
 
-Meetings your AI can see. This plugin connects Claude Code to [Tapeback](https://tapeback.in), which records your Google Meet, Zoom, Teams and Webex calls (what was said and what was shown on screen), and adds:
+Your AI was on the call. This plugin connects Claude Code to [Tapeback](https://tapeback.in), call context for AI agents: everything said and shown on your Google Meet, Zoom, Teams and Webex calls. It adds:
 
 - the Tapeback MCP server (`https://mcp.tapeback.in/mcp`, OAuth sign-in),
 - short `/tapeback:*` commands that fill in your time zone and repo for you,

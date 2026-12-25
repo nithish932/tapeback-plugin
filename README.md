@@ -1,6 +1,6 @@
 # Tapeback plugins
 
-[Tapeback](https://tapeback.in) records your Google Meet, Zoom, Teams and Webex calls, including what was **shown** on screen, and gives your coding agent the whole call over MCP: frames between two timestamps, clips, search, decisions, and briefs you can build from.
+[Tapeback](https://tapeback.in) is call context for AI agents. It hands your coding agent everything said and **shown** on your Google Meet, Zoom, Teams and Webex calls over MCP: frames between two timestamps, clips, search, decisions, and briefs you can build from. No re-explaining the call.
 
 This repo has the agent integrations. They are thin: a pointer to the hosted Tapeback MCP server (`https://mcp.tapeback.in/mcp`), short commands, and instructions for the agent. You need a Tapeback account; the first use signs you in with OAuth.
 
