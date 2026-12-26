@@ -1,0 +1,12 @@
+{
+  "name": "tapeback",
+  "interface": { "displayName": "Tapeback" },
+  "plugins": [
+    {
+      "name": "tapeback",
+      "source": { "source": "local", "path": "./codex" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -4,7 +4,8 @@ Your AI was on the call. This plugin connects Claude Code to [Tapeback](https://
 
 - the Tapeback MCP server (`https://mcp.tapeback.in/mcp`, OAuth sign-in),
 - short `/tapeback:*` commands that fill in your time zone and repo for you,
-- a `tapeback` skill that teaches Claude the brief workflow: find the work, draft briefs, plan, get your approval, prepare, build, test, close the ticket.
+- a `tapeback` skill that teaches Claude the brief workflow: find the work, draft briefs, plan, get your approval, prepare, build, test, close the ticket,
+- a small hook that keeps your call notes up to date with the work you did from them.
 
 ## Install
 
@@ -64,6 +65,14 @@ The `tapeback` skill loads when you talk about a call, a brief, a recap or your 
 - wait for your approval before building, and run only the tests you selected,
 - use your own MCPs and CLIs for GitHub, Jira, Linear, Slack, AWS, Railway, Vercel and the rest (Tapeback has no connectors of its own),
 - keep secrets out of briefs, always pass your time zone, and pass the repo only inside a git repo.
+
+## Notes that keep themselves up to date
+
+When a session used one of your calls and then made a commit or opened a pull request, Claude is asked once, before it stops, to add one line with a link to that call's notes in Tapeback. If the work wasn't from the call, it adds nothing.
+
+- It's a small Node script in [hooks/](hooks/). It runs on your computer and sends nothing itself. For two weeks it remembers call ids and short hashes, never your commands, code, file names or chat.
+- Sessions that didn't use a call are left alone.
+- To turn it off, set `TAPEBACK_KEEP_NOTES=0`, or switch off "Keep my notes up to date" in Tapeback's settings.
 
 ## Troubleshooting
 

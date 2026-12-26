@@ -1,0 +1,16 @@
+{
+  "description": "When work from a call was committed or opened as a pull request, asks the agent once to add a line to that call's notes in Tapeback.",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Bash|mcp__.*[Tt]apeback.*|mcp__.*create_(pull|merge)_request",
+        "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/keep-notes.mjs\"", "timeout": 5 }]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/keep-notes.mjs\"", "timeout": 5 }]
+      }
+    ]
+  }
+}
