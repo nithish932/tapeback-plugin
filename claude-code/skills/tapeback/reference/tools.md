@@ -86,6 +86,7 @@ Statuses: `draft` -> `approved` -> `in_progress` -> `done`. Set `approved` only 
 | `list_briefs` | `status?`, `meeting_id?`, `repo?` | "What's approved and not built yet?" |
 | `update_brief` | `brief_id`, plus any of the fields below | Plan, readiness, people, tests, progress |
 | `merge_briefs` | `keep_id`, `drop_id` | Only after the user agrees one duplicates the other |
+| `open_brief_window` | `brief_ids` | For terminals, which show no cards: a ticket for `scripts/brief-window.mjs`, which opens these briefs on localhost in the user's browser and ends when they click or type something |
 | `wait_for_approval` | `brief_ids` | Waits up to 45 s for the user to approve on their Briefs page and returns the moment one is. Call it again for up to 10 minutes, then end your turn |
 | `share_brief` | `brief_id`, `revoke?` | A public read-only link (frames, clips) to paste into external tickets; `revoke: true` turns it off |
 | `check_inbox` | none | Reminder messages and brief instructions queued from the Tapeback web board |

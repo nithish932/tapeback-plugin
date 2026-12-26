@@ -29,7 +29,7 @@ codex plugin add tapeback@tapeback
 codex mcp login tapeback
 ```
 
-Adds the MCP server, and a hook that adds a line to a call's notes when you commit work from it (what it keeps, and how to turn it off: [claude-code/README.md](claude-code/README.md#notes-that-keep-themselves-up-to-date)). Codex doesn't run a plugin's hooks until you've reviewed and trusted them. To update: `codex plugin marketplace upgrade tapeback`.
+Adds the MCP server, the brief window (your briefs on localhost, to read, approve and ask about while Codex listens), and a hook that adds a line to a call's notes when you commit work from it (what it keeps, and how to turn it off: [claude-code/README.md](claude-code/README.md#notes-that-keep-themselves-up-to-date)). Codex doesn't run a plugin's hooks until you've reviewed and trusted them. To update: `codex plugin marketplace upgrade tapeback`.
 
 Only want the server? `codex mcp add tapeback --url https://mcp.tapeback.in/mcp`, then `codex mcp login tapeback`. If you added it that way before, run `codex mcp remove tapeback` first.
 

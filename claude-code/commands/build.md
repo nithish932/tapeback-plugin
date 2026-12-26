@@ -2,7 +2,7 @@
 description: Build from a call: find the meeting, draft briefs, plan, get my approval, then build
 argument-hint: "[what to build] [which call] [from-to]"
 disable-model-invocation: true
-allowed-tools: Bash(node -e "console.log(Intl.DateTimeFormat().resolvedOptions().timeZone)"), Bash(date +%Z), Bash(git remote get-url origin)
+allowed-tools: Bash(node -e "console.log(Intl.DateTimeFormat().resolvedOptions().timeZone)"), Bash(date +%Z), Bash(git remote get-url origin), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/brief-window.mjs" *)
 ---
 
 ## Context
@@ -20,7 +20,7 @@ Start with `check_inbox` and handle what it returns (reminders to send, instruct
 1. **Find the work.** If my request is empty, it means "build everything from my last call that belongs in this repo". Call `find_meeting` with my words as `hint` (or "my last call"), plus `timezone` and `repo`. If it isn't confident, show the candidates and ask me to pick, then call `remember_meeting_repo` (only inside a repo).
 2. **Draft briefs.** Call `create_briefs` for that meeting with `repo`, and `focus`, `from`, `to` if I named a part of the call. Use `get_moment` when you need to see exactly what was on screen.
 3. **Add your part** to each brief with `update_brief`, after reading the relevant code. First decide, per brief, whether it deserves a better idea than what was asked: researched ideas when the problem really hurts or the approach is doubtful, one small tip for ordinary work, or none (the skill's ideas reference). Then: `plan` (summary, files, tasks), the "Before you start" `checklist`, `dependencies` on people, and a `testPlan` with your recommended items selected. See the skill's brief-prep reference.
-4. **Wait for approval.** I view and approve briefs on the card that shows by itself, or on my Briefs page in Tapeback. If no card showed, give me that page's link once. Don't print or render the briefs in the chat, and don't show them again after an update. Call `wait_for_approval` with the brief ids and start by yourself when it returns an approved one, or when I say "approve" (then set status `approved`). Answer open questions with me first.
+4. **Wait for approval.** I view and approve briefs on the card that shows by itself, or on my Briefs page in Tapeback. In a terminal there are no cards: call `open_brief_window`, then run `node "${CLAUDE_PLUGIN_ROOT}/scripts/brief-window.mjs" open <ticket>` in the background and end your turn; it opens them on localhost in my browser and wakes you when I approve, ask or type something (the skill says how). Without that tool, give me the page's link once and call `wait_for_approval` with the brief ids. Don't print or render the briefs in the chat, and don't show them again after an update. Start by yourself on the approved ones, or when I say "approve" (then set status `approved`). Answer open questions with me first.
 5. **Prepare**: work through the checklist (check access, offer installs and connections), and draft reminders for people. Send a reminder only if I ask or it shows up in `check_inbox`.
 6. **Build** approved briefs one at a time: status `in_progress` when you really start, and tick each task with `taskUpdates` as you finish it, because my page says "Being built" only while you report. If a step is blocked on a person, stop and tell me what you're waiting for. Resume when I paste their handoff.
 7. **Test**: run only the test items that are selected, and write results with `testUpdates`.

@@ -1,7 +1,7 @@
 {
   "name": "tapeback",
   "displayName": "Tapeback",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Meetings your AI can see. Build, fix and test what was said and shown on your calls, with short /tapeback:* commands and the Tapeback MCP server.",
   "author": {
     "name": "Tapeback",

@@ -66,6 +66,13 @@ The `tapeback` skill loads when you talk about a call, a brief, a recap or your 
 - use your own MCPs and CLIs for GitHub, Jira, Linear, Slack, AWS, Railway, Vercel and the rest (Tapeback has no connectors of its own),
 - keep secrets out of briefs, always pass your time zone, and pass the repo only inside a git repo.
 
+## The brief window
+
+In a terminal, briefs open as a page on localhost: read what was said and shown, tick tasks, approve, or type a change or a question. Claude Code hears it, does it, and answers in the same window. In apps that show cards (Claude's desktop app, T3 Code), the card does this instead.
+
+- It's a small Node script, [scripts/brief-window.mjs](scripts/brief-window.mjs), with no dependencies. The page is served to this computer only, at an address with a random key, and stops by itself after you close it.
+- It reaches Tapeback with a ticket for those briefs alone, which lasts 8 hours. Disconnecting Claude Code in Tapeback ends it at once.
+
 ## Notes that keep themselves up to date
 
 When a session used one of your calls and then made a commit or opened a pull request, Claude is asked once, before it stops, to add one line with a link to that call's notes in Tapeback. If the work wasn't from the call, it adds nothing.
