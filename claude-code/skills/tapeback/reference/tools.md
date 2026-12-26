@@ -76,7 +76,7 @@ Dates in results are in the user's time zone (saved from the web app, or the `ti
 
 ## Briefs
 
-Statuses: `draft` -> `approved` -> `in_progress` -> `done`. Set `approved` only when the user says so in chat; otherwise check `get_brief` for approval given in Tapeback.
+Statuses: `draft` -> `approved` -> `in_progress` -> `done`. Set `approved` only when the user says so in chat; otherwise `wait_for_approval` returns once they approve in Tapeback.
 
 | Tool | Arguments | Use it for |
 | --- | --- | --- |
@@ -86,6 +86,7 @@ Statuses: `draft` -> `approved` -> `in_progress` -> `done`. Set `approved` only 
 | `list_briefs` | `status?`, `meeting_id?`, `repo?` | "What's approved and not built yet?" |
 | `update_brief` | `brief_id`, plus any of the fields below | Plan, readiness, people, tests, progress |
 | `merge_briefs` | `keep_id`, `drop_id` | Only after the user agrees one duplicates the other |
+| `wait_for_approval` | `brief_ids` | Waits up to 45 s for the user to approve on their Briefs page and returns the moment one is. Call it again for up to 10 minutes, then end your turn |
 | `share_brief` | `brief_id`, `revoke?` | A public read-only link (frames, clips) to paste into external tickets; `revoke: true` turns it off |
 | `check_inbox` | none | Reminder messages and brief instructions queued from the Tapeback web board |
 | `ask_next_call` | `text`, `person?`, `brief_id?` | Save something to ask at a coming call; emailed to the user before the next call with that person, marked answered after |
@@ -113,7 +114,7 @@ What to put in `checklist`, `dependencies` and `testPlan`: [brief-prep.md](brief
 
 ## Resources and prompts
 
-- `tapeback://briefs/{id}/view`: an HTML view of a brief. Render it if you can show HTML; otherwise show text and the review link.
+- `tapeback://briefs/{id}/view`: the card of briefs that need approval, as an HTML page with a link to the Briefs page. Only when your client showed no card, and once.
 - The server's own prompts (`/mcp__tapeback__build`, `bug`, `moment`, `clip`, `recap`, `todos`, `for`, `decisions`, `import`, `ideas`, `ready`, `test`, `join`) still work. The plugin's `/tapeback:*` commands do the same with the time zone and repo filled in.
 
 ## Outcomes
