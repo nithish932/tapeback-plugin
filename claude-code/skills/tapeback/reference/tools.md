@@ -81,13 +81,14 @@ Statuses: `draft` -> `approved` -> `in_progress` -> `done`. Set `approved` only 
 | Tool | Arguments | Use it for |
 | --- | --- | --- |
 | `create_briefs` | `meeting_id`, `repo?`, `from?`, `to?`, `kind` (`feature`, `bug`, `any`), `focus?` | Draft briefs from a call |
-| `create_brief` | `title`, `kind`, `problem`, `requirements?`, `source` (`kind`: call, jira, linear, github, slack, doc, manual, other; `url?`, `key?`), `repo?`, `meeting_id?` | A brief from anywhere (a Jira issue read through the user's own Jira MCP, a Slack thread, a doc). Tapeback attaches related call moments |
+| `create_brief` | `title`, `kind`, `problem`, `requirements?`, `source?` (left out: the user's own words; `kind`: call, jira, linear, github, slack, doc, manual, other; `url?`, `key?`), `repo?`, `meeting_id?` | A brief from anywhere (a Jira issue read through the user's own Jira MCP, a Slack thread, a doc). Tapeback attaches related call moments |
 | `get_brief` | `brief_id` | Latest version with the user's edits, approval, frames, clips. Re-read before acting |
 | `list_briefs` | `status?`, `meeting_id?`, `repo?` | "What's approved and not built yet?" |
 | `update_brief` | `brief_id`, plus any of the fields below | Plan, readiness, people, tests, progress |
 | `merge_briefs` | `keep_id`, `drop_id` | Only after the user agrees one duplicates the other |
 | `open_brief_window` | `brief_ids` | For terminals, which show no cards: a ticket for `scripts/brief-window.mjs`, which opens these briefs on localhost in the user's browser and ends when they click or type something |
 | `wait_for_approval` | `brief_ids` | Waits up to 45 s for the user to approve on their Briefs page and returns the moment one is. Call it again for up to 10 minutes, then end your turn |
+| `proof_pictures` | `brief_id` | How to send a screenshot of the finished work for each "Done when" line, from the terminal |
 | `share_brief` | `brief_id`, `revoke?` | A public read-only link (frames, clips) to paste into external tickets; `revoke: true` turns it off |
 | `check_inbox` | none | Reminder messages and brief instructions queued from the Tapeback web board |
 | `ask_next_call` | `text`, `person?`, `brief_id?` | Save something to ask at a coming call; emailed to the user before the next call with that person, marked answered after |
@@ -107,6 +108,11 @@ Statuses: `draft` -> `approved` -> `in_progress` -> `done`. Set `approved` only 
 | `dependencies` / `dependencyUpdates` | People `{person, role?, needs, doNow[], after[], status?, message?}`, then `[{id, status?, handoff?, message?}]` with status `waiting`, `delivered`, `done`, `dismissed`. After sending a reminder: `message: {status: "sent" or "failed", via, error?}` |
 | `testPlan` / `testUpdates` | Items `{tab: e2e/unit/integration/evals/manual, title, detail?, tool?, recommended?, selected?}`, then `[{id, selected?, status, result?}]` with status `pending`, `passed`, `failed`, `skipped`, `done` |
 | `addIdeas` / `ideaUpdates` | Adds ideas `{type: tip/simpler/alternative/beyond/risk, title, insight, how[]?, tradeoff?, effort?: S/M/L, ask?, sources[{title?, url}]?}`, then `[{id, status}]` with status `new`, `adopted`, `asked`, `dismissed`. When and how: [ideas.md](ideas.md) |
+| `questions` | "Your call", at most 3 unanswered: `{text, options[2-4], pick?, person?}` |
+| `questionUpdates` | `[{id, answer?, ask?}]`: what the user answered in chat, or who to ask at the next call |
+| `goodToKnow[]` | Up to 3 short facts for the user; replaces the list |
+| `lineUpdates` | `[{id, said_at?, proof?, change?, decision?}]`: one "Done when" line's source, proof, or what a later call said |
+| `checkedNewerCalls` | `true` once you've read the newer calls `get_brief` listed |
 | `ideasReason` | One line on why you looked deeper on this brief |
 | `source` | `{kind, url?, key?, title?}`: where the brief came from |
 | `requestUpdates` | `[{id, status: "done" or "needs_input", reply}]` for instructions from `check_inbox` |

@@ -1,6 +1,6 @@
-# Preparing a brief: checklist, people, tests
+# Preparing a brief: checklist, people, tests, questions, proof
 
-After the plan, every brief gets three more parts. Fill them with `update_brief`, keep them short, and let the user change them in Tapeback or in chat. Always re-read the brief with `get_brief` before acting: the user may have unticked or edited items.
+After the plan, add the parts below that this brief needs. Only "Done when" is required (at least one line before anyone can approve); leave out any part you have nothing real for. Fill them with `update_brief`, keep them short, and let the user change them in Tapeback or in chat. Always re-read the brief with `get_brief` before acting: the user may have unticked or edited items.
 
 ## "Before you start" checklist (`checklist`)
 
@@ -56,3 +56,36 @@ Rules:
 - For manual items, give the steps and ask the user for the result.
 - Record each result with `testUpdates: [{id, status, result?}]`, status `pending`, `passed`, `failed`, `skipped` or `done`. Keep `result` to one or two lines (what failed and why, or the command you ran).
 - A failed test means the brief isn't done. Fix it or tell the user what's blocking.
+
+## "Done when" (`requirements`)
+
+One line per thing anyone could check once it's built: "A declined card shows a message within 5 seconds", not "Add error handling". Each line remembers where it came from (the moment on the call, or that you added it), so keep the user's lines as they are and add your own below.
+
+## "Your call" (`questions`)
+
+At most 3 unanswered at once. Ask only when the answer changes what you build, only the user can decide, and the call and the code don't already say:
+
+`questions: [{text: "What happens to packs people already bought?", options: ["Keep their price", "Turn them into free replays"], pick: "Keep their price", person: "Priya"}]`
+
+2 to 4 options of a few words, your own choice as `pick`, and `person` only when someone else would know. The user taps one, types their own, or sends it to their next call with that person. No answer by the time they approve: go with your pick and say so.
+
+## "Good to know" (`goodToKnow`)
+
+Up to 3 short facts the user would want and doesn't have, usually found in the code: "The app and the server read the same catalog file, so one change covers both." Not a summary of the plan, not advice. Nothing worth saying: leave it out.
+
+## Still true? (`lineUpdates` with `change`)
+
+Calls keep happening. `get_brief` lists newer calls that might touch this brief. Read those before you build. If someone said something else about a "Done when" line, save it:
+
+`lineUpdates: [{id, change: {meeting_id, at: "12:08", quote: "<their exact words>", new_text: "<the line as it would read>"}}]`
+
+Tapeback checks the quote against the transcript. The user picks Keep or Change; you never change the line yourself. Build the other lines meanwhile. When you've read them, send `checkedNewerCalls: true`, also when nothing changed.
+
+## Proof (`lineUpdates` with `proof`)
+
+Before status `done`, show that each line works, and say how:
+
+1. Run the thing. Tests, the app, the real page.
+2. For anything on screen, take a screenshot of the part that shows the line (Playwright, the browser tool you have, the simulator). `proof_pictures` gives the exact command that sends the file. Only the app you built: no secrets, real customers' data or other windows.
+3. `lineUpdates: [{id, proof: {text: "All 41 challenges match the catalog", url: "<PR or test run>", before: "34:38"}}]`. `before` is the time of the call's picture of the same screen; the two show side by side.
+4. Couldn't show it? `proof: {proven: false, text: "No Stripe test key here"}`. A line with nothing shows as "Not proven". Never claim a check you didn't run.
