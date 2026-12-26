@@ -1,7 +1,7 @@
 <!--
 Tapeback for Codex. Setup, once, in your terminal:
-  codex mcp add tapeback --url https://mcp.tapeback.in/mcp && codex mcp login tapeback
-(the second command opens the browser: click Allow). Then paste everything below this comment
+  codex plugin marketplace add tapeback/plugins && codex plugin add tapeback@tapeback && codex mcp login tapeback
+(the last command opens the browser: click Allow). Added Tapeback before the plugin? Run `codex mcp remove tapeback` first. Then paste everything below this comment
 into your AGENTS.md (repo root, or ~/.codex/AGENTS.md for every project).
 -->
 
