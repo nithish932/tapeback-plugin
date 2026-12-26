@@ -1,6 +1,12 @@
 {
-  "description": "When work from a call was committed or opened as a pull request, asks the agent once to add a line to that call's notes in Tapeback.",
+  "description": "When work from a call was committed or opened as a pull request, asks the agent once to add a line to that call's notes in Tapeback. Also lets the brief window keep listening without a new permission question.",
   "hooks": {
+    "PermissionRequest": [
+      {
+        "matcher": "Bash",
+        "hooks": [{ "type": "command", "if": "Bash(node *brief-window.mjs*)", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/allow-window.mjs\"", "timeout": 5 }]
+      }
+    ],
     "PostToolUse": [
       {
         "matcher": "Bash|mcp__.*[Tt]apeback.*|mcp__.*create_(pull|merge)_request",

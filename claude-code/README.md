@@ -72,6 +72,7 @@ In a terminal, briefs open as a page on localhost: read what was said and shown,
 
 - It's a small Node script, [scripts/brief-window.mjs](scripts/brief-window.mjs), with no dependencies. The page is served to this computer only, at an address with a random key, and stops by itself after you close it.
 - It reaches Tapeback with a ticket for those briefs alone, which lasts 8 hours. Disconnecting Claude Code in Tapeback ends it at once.
+- Claude Code doesn't ask before each time it listens to the page: a small hook, [hooks/allow-window.mjs](hooks/allow-window.mjs), says yes to that one script and to nothing else. Your own deny rules still win.
 
 ## Notes that keep themselves up to date
 
