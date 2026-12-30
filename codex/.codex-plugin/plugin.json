@@ -1,6 +1,6 @@
 {
   "name": "tapeback",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Call context for Codex: what was said and shown on your calls, briefs to build from, and notes that keep themselves up to date.",
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",

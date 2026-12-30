@@ -1,6 +1,11 @@
 {
-  "description": "When work from a call was committed or opened as a pull request, asks the agent once to add a line to that call's notes in Tapeback. Also lets the brief window keep listening without a new permission question.",
+  "description": "When work from a call was committed or opened as a pull request, asks the agent once to add a line to that call's notes in Tapeback. In a session that used a brief, brings what you did on it on the Tapeback website into your next message. Also lets the brief window keep listening without a new permission question.",
   "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/whats-new.mjs\"", "timeout": 5 }]
+      }
+    ],
     "PermissionRequest": [
       {
         "matcher": "Bash",
@@ -11,6 +16,10 @@
       {
         "matcher": "Bash|mcp__.*[Tt]apeback.*|mcp__.*create_(pull|merge)_request",
         "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/keep-notes.mjs\"", "timeout": 5 }]
+      },
+      {
+        "matcher": "mcp__.*[Tt]apeback.*",
+        "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/whats-new.mjs\"", "timeout": 5 }]
       }
     ],
     "Stop": [

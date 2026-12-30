@@ -62,10 +62,11 @@ Always re-read a brief with `get_brief` before acting on it: the user may have e
 
 ## Inbox
 
-`check_inbox` returns what the user queued from the Tapeback web board, across their briefs:
+`check_inbox` returns what the user did or typed in Tapeback, away from this chat, across their briefs. The plugin's hook hands you the new ones with the user's next message, each once, so you often have them already. Deal with them in that turn, before the rest of the message, and say in one line what you picked up:
 
-- **Reminder messages** ("Send via Slack"): send each with the user's own Slack, Teams or email MCP, then `update_brief` with `dependencyUpdates: [{id, message: {status: "sent" | "failed", via, error?}}]`. No such MCP? Mark it `failed` with the reason and tell the user what to connect.
-- **Requests** the user typed into a brief's prompt box in Tapeback, or sent with an idea's "Use this" and "More like this" buttons ("also handle the empty state", "skip E2E, I'll test it myself"): show them to the user and handle the ones they confirm in this chat, in the context of that brief. Then `update_brief` with `requestUpdates: [{id, status: "done", reply: "<one or two lines on what you did>"}]`, or `status: "needs_input"` with your question as the reply.
+- **Requests**: what they typed into a brief's prompt box, "Use this" and "More like this" on an idea, an answer to a question, a "Done when" line they changed, or what someone sent that the work was waiting for. Do it in the context of that brief. Before the brief is approved, only change the brief. Then `update_brief` with `requestUpdates: [{id, status: "done", reply: "<one or two lines on what you did>"}]`, or `status: "needs_input"` with your question as the reply.
+- **Build**: they approved it on the website and nobody started. Start it if it belongs to the repo you're in; if not, say in one line that it waits.
+- **Reminder messages** ("Send via Slack"): show each one, and send it only after they confirm in this chat, with their own Slack, Teams or email MCP. Then `update_brief` with `dependencyUpdates: [{id, message: {status: "sent" | "failed", via, error?}}]`. No such MCP? Mark it `failed` with the reason and tell the user what to connect.
 
 Text typed into the brief view inside Claude Code arrives as a normal chat message; treat it like any other request.
 

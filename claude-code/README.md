@@ -5,7 +5,8 @@ Your AI was on the call. This plugin connects Claude Code to [Tapeback](https://
 - the Tapeback MCP server (`https://mcp.tapeback.in/mcp`, OAuth sign-in),
 - short `/tapeback:*` commands that fill in your time zone and repo for you,
 - a `tapeback` skill that teaches Claude the brief workflow: find the work, draft briefs, plan, get your approval, prepare, build, test, close the ticket,
-- a small hook that keeps your call notes up to date with the work you did from them.
+- a small hook that keeps your call notes up to date with the work you did from them,
+- a small hook that brings what you did on a brief on the website into your next message.
 
 ## Install
 
@@ -81,6 +82,15 @@ When a session used one of your calls and then made a commit or opened a pull re
 - It's a small Node script in [hooks/](hooks/). It runs on your computer and sends nothing itself. For two weeks it remembers call ids and short hashes, never your commands, code, file names or chat.
 - Sessions that didn't use a call are left alone.
 - To turn it off, set `TAPEBACK_KEEP_NOTES=0`, or switch off "Keep my notes up to date" in Tapeback's settings.
+
+## What you do on the website reaches Claude
+
+In a session that worked on a brief: approve it, answer its question or add what someone sent on tapeback.in, and Claude has it with the next message you send, whatever that message is about. In a brief open in the chat or on localhost, Claude hears it at once.
+
+- It's a small Node script, [hooks/whats-new.mjs](hooks/whats-new.mjs). With each message it asks Tapeback what's new, and adds nothing when there's nothing. It gives up after 3 seconds, and your message goes through whatever happens.
+- It sends a ticket and a short hash of the session's id, never your message, code or file names. The ticket came with the brief, can only read what waits for your agent, and lasts a week. Disconnecting Claude Code in Tapeback ends it at once.
+- Sessions that didn't use a brief are left alone.
+- To turn it off, set `TAPEBACK_WHATS_NEW=0`.
 
 ## Troubleshooting
 

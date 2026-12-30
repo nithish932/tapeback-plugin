@@ -17,7 +17,7 @@ Then sign in: `/mcp` → `plugin:tapeback:tapeback` → Authenticate. Or all fro
 claude plugin marketplace add tapeback/plugins && claude plugin install tapeback@tapeback && claude mcp login plugin:tapeback:tapeback
 ```
 
-Adds the MCP server, `/tapeback:build`, `bug`, `moment`, `clip`, `recap`, `todos`, `decisions`, `for`, `import`, `ideas`, `ready`, `test` and `join`, plus a `tapeback` skill for the brief workflow and a hook that adds a line to a call's notes when you commit work from it. Details: [claude-code/README.md](claude-code/README.md).
+Adds the MCP server, `/tapeback:build`, `bug`, `moment`, `clip`, `recap`, `todos`, `decisions`, `for`, `import`, `ideas`, `ready`, `test` and `join`, plus a `tapeback` skill for the brief workflow a hook that adds a line to a call's notes when you commit work from it, and one that brings what you did on a brief on the website into your next message. Details: [claude-code/README.md](claude-code/README.md).
 
 **Keep it updated:** `/plugin` → Marketplaces → tapeback → Enable auto-update (off by default for third-party marketplaces). Or run `claude plugin update tapeback@tapeback`. Releases: [github.com/tapeback/plugins/releases](https://github.com/tapeback/plugins/releases).
 
@@ -29,7 +29,7 @@ codex plugin add tapeback@tapeback
 codex mcp login tapeback
 ```
 
-Adds the MCP server, the brief window (your briefs on localhost, to read, approve and ask about while Codex listens), and a hook that adds a line to a call's notes when you commit work from it (what it keeps, and how to turn it off: [claude-code/README.md](claude-code/README.md#notes-that-keep-themselves-up-to-date)). Codex doesn't run a plugin's hooks until you've reviewed and trusted them. To update: `codex plugin marketplace upgrade tapeback`.
+Adds the MCP server, the brief window (your briefs on localhost, to read, approve and ask about while Codex listens), a hook that brings what you did on a brief on the website into your next message, and one that adds a line to a call's notes when you commit work from it (what it keeps, and how to turn it off: [claude-code/README.md](claude-code/README.md#notes-that-keep-themselves-up-to-date)). Codex doesn't run a plugin's hooks until you've reviewed and trusted them. To update: `codex plugin marketplace upgrade tapeback`.
 
 Only want the server? `codex mcp add tapeback --url https://mcp.tapeback.in/mcp`, then `codex mcp login tapeback`. If you added it that way before, run `codex mcp remove tapeback` first.
 
