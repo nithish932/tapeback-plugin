@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 // As Claude Code names the folder, and as it is on disk: they differ when ~/.claude is a link.
 const ROOTS = [process.env.CLAUDE_PLUGIN_ROOT, dirname(dirname(fileURLToPath(import.meta.url)))].filter(Boolean);
 const STARTS = ROOTS.map((r) => join(r, 'scripts', 'brief-window.mjs')).flatMap((s) => [`node "${s}" `, `node ${s} `]);
-const WHAT = /^(open tbw_[\w-]+\.[\w-]+( --anyway)?|wait http:\/\/(localhost|127\.0\.0\.1):\d{1,5}\/[\w-]+)$/;
+const WHAT = /^(open tbw_[\w-]+\.[\w-]+( --(anyway|browser))?|wait http:\/\/(localhost|127\.0\.0\.1):\d{1,5}\/[\w-]+)$/;
 
 export function ours(input) {
   const { command, dangerouslyDisableSandbox } = input?.tool_input ?? {};

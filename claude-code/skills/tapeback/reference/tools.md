@@ -86,7 +86,7 @@ Statuses: `draft` -> `approved` -> `in_progress` -> `done`. Set `approved` only 
 | `list_briefs` | `status?`, `meeting_id?`, `repo?` | "What's approved and not built yet?" |
 | `update_brief` | `brief_id`, plus any of the fields below | Plan, readiness, people, tests, progress |
 | `merge_briefs` | `keep_id`, `drop_id` | Only after the user agrees one duplicates the other |
-| `open_brief_window` | `brief_ids` | For terminals, which show no cards: a ticket for `scripts/brief-window.mjs`, which opens these briefs on localhost in the user's browser and ends when they click or type something |
+| `open_brief_window` | `brief_ids` | For terminals and T3 Code: a ticket for `scripts/brief-window.mjs`, which opens these briefs on localhost in the user's browser and ends when they click or type something |
 | `wait_for_approval` | `brief_ids` | Waits up to 45 s for the user to approve on their Briefs page and returns the moment one is. Call it again for up to 10 minutes, then end your turn |
 | `proof_pictures` | `brief_id` | How to send a screenshot of the finished work for each "Done when" line, from the terminal |
 | `share_brief` | `brief_id`, `revoke?` | A public read-only link (frames, clips) to paste into external tickets; `revoke: true` turns it off |
@@ -103,10 +103,12 @@ Statuses: `draft` -> `approved` -> `in_progress` -> `done`. Set `approved` only 
 | `title`, `kind` (`feature`, `bug`), `problem`, `requirements[]`, `openQuestions[]` | Refine the brief |
 | `plan` | `{summary, files[], tasks[{id?, text, done?}]}`. `tasks` replaces the list: keep task ids to keep tasks |
 | `taskUpdates` | `[{id, done}]` |
-| `status` | `draft`, `approved`, `in_progress`, `done` |
+| `status` | `draft`, `approved`, `in_progress`, `done` (`done` only with `by_user: true`, when the user said so) |
+| `finished` | `true` when you're through with the work. The user looks, and marks it done |
+| `untested` | `true` when they want it built without testing |
 | `checklist` / `checklistUpdates` | Items `{group: agent/web/manual, title, detail?, tool?, check?, setup?, status?, note?}`, then `[{id, status, note?}]` with status `todo`, `ready`, `needs_setup`, `done`, `blocked`, `skipped` |
 | `dependencies` / `dependencyUpdates` | People `{person, role?, needs, doNow[], after[], status?, message?}`, then `[{id, status?, handoff?, message?}]` with status `waiting`, `delivered`, `done`, `dismissed`. After sending a reminder: `message: {status: "sent" or "failed", via, error?}` |
-| `testPlan` / `testUpdates` | Items `{tab: e2e/unit/integration/evals/manual, title, detail?, tool?, recommended?, selected?}`, then `[{id, selected?, status, result?}]` with status `pending`, `passed`, `failed`, `skipped`, `done` |
+| `testPlan` / `testUpdates` | Items `{line?: the "Done when" line's id, tab: e2e/unit/integration/evals/manual, title, detail?, tool?, recommended?, selected?}`, then `[{id, selected?, status, result?}]` with status `pending`, `passed`, `failed`, `skipped`, `done` |
 | `addIdeas` / `ideaUpdates` | Adds ideas `{type: tip/simpler/alternative/beyond/risk, title, insight, how[]?, tradeoff?, effort?: S/M/L, ask?, sources[{title?, url}]?}`, then `[{id, status}]` with status `new`, `adopted`, `asked`, `dismissed`. When and how: [ideas.md](ideas.md) |
 | `questions` | "Your call", at most 3 unanswered: `{text, options[2-4], pick?, person?}` |
 | `questionUpdates` | `[{id, answer?, ask?}]`: what the user answered in chat, or who to ask at the next call |

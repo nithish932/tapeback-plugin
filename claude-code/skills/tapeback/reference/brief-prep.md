@@ -38,9 +38,9 @@ Each entry: `{person, role?, needs, doNow: [], after: [], status?, message?}`, w
 
 When you're blocked on a person during the build, stop and say exactly what you're waiting for and from whom. When the user pastes the handoff, record it with `dependencyUpdates: [{id, handoff, status}]` and resume.
 
-## Testing plan (`testPlan`)
+## How each line is checked (`testPlan`)
 
-Propose items in these tabs:
+The brief shows each check under the "Done when" line it belongs to, so give it that line's id as `line`. A check that belongs to no line (the whole suite still passes) goes without one, and shows under "Also check". Don't repeat checks as tasks. Kinds (`tab`):
 
 - **e2e**: you drive it with Playwright, Maestro or a browser MCP.
 - **unit**: functions and components.
@@ -48,10 +48,12 @@ Propose items in these tabs:
 - **evals**: for LLM features, a small set of inputs with expected qualities.
 - **manual** ("test it yourself"): steps the user follows, with what they should see.
 
-Each item: `{tab, title, detail?, tool?, recommended?, selected?}`. `recommended` defaults to true and `selected` defaults to `recommended`, so set `recommended: false` on items you list but don't suggest. The user decides: they can tick or untick anything in Tapeback or in chat.
+Each item: `{line?, tab, title, detail?, tool?, recommended?, selected?}`. `recommended` defaults to true and `selected` defaults to `recommended`, so set `recommended: false` on items you list but don't suggest. The user decides: they can tick or untick anything in Tapeback or in chat.
 
 Rules:
 
+- Use what the repo already tests with first, then the real screen in your browser, Maestro for a phone app. None of them here? Ask once, or leave the line not proven with the reason.
+- `untested` on a brief: they want it built without testing. Run nothing.
 - Run only items that are `selected`. Never run one the user unticked, even if you recommended it.
 - For manual items, give the steps and ask the user for the result.
 - Record each result with `testUpdates: [{id, status, result?}]`, status `pending`, `passed`, `failed`, `skipped` or `done`. Keep `result` to one or two lines (what failed and why, or the command you ran).
@@ -83,9 +85,15 @@ Tapeback checks the quote against the transcript. The user picks Keep or Change;
 
 ## Proof (`lineUpdates` with `proof`)
 
-Before status `done`, show that each line works, and say how:
+Before you send `finished: true`, show that each line works, and say how:
 
 1. Run the thing. Tests, the app, the real page.
 2. For anything on screen, take a screenshot of the part that shows the line (Playwright, the browser tool you have, the simulator). `proof_pictures` gives the exact command that sends the file. Only the app you built: no secrets, real customers' data or other windows.
 3. `lineUpdates: [{id, proof: {text: "All 41 challenges match the catalog", url: "<PR or test run>", before: "34:38"}}]`. `before` is the time of the call's picture of the same screen; the two show side by side.
 4. Couldn't show it? `proof: {proven: false, text: "No Stripe test key here"}`. A line with nothing shows as "Not proven". Never claim a check you didn't run.
+
+Then `finished: true`. The user looks at it, can press "Test the rest", and marks it done; only they do (`status: "done", by_user: true` when they ask you to).
+
+## Files they added (`attachments`)
+
+`get_brief` lists pictures and documents under the answer or the person they belong to, each with a link that works for a while. Open them before you build that part. They aren't checked for passwords: if you see one, don't repeat it anywhere, and tell the user.

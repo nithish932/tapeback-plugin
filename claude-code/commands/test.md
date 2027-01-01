@@ -18,6 +18,6 @@ Start with `check_inbox` and handle what it returns (reminders to send, instruct
 ## Do this
 
 1. **Which brief.** Use the one I named. If my request is empty, use the brief we're building in this conversation, or the newest `in_progress` brief from `list_briefs` (with `repo` inside a repo). Re-read it with `get_brief`.
-2. If it has no `testPlan`, propose one with `update_brief` (tabs: e2e, unit, integration, evals, manual), set `recommended` and `selected` on what you suggest, and let me change the selection before you run anything.
+2. If it has no `testPlan`, propose one with `update_brief` (each with the "Done when" line it shows as `line`; tabs: e2e, unit, integration, evals, manual), set `recommended` and `selected` on what you suggest, and let me change the selection before you run anything.
 3. **Run only the selected items.** Never run an item I unticked. E2E: drive Playwright, Maestro or a browser MCP. Manual "test it yourself" items: give me the steps and ask for the result.
-4. Record each result with `testUpdates` (`status`: passed, failed, skipped or done, plus a short `result`). For failures, show the cause and offer a fix.
+4. Record each result with `testUpdates` (`status`: passed, failed, skipped or done, plus a short `result`), and what you saw under its "Done when" line with `lineUpdates` `proof`. For failures, show the cause and offer a fix.

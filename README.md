@@ -14,7 +14,9 @@ This repo has the agent integrations. They are thin: a pointer to the hosted Tap
 Then sign in: `/mcp` → `plugin:tapeback:tapeback` → Authenticate. Or all from your shell, sign-in included:
 
 ```
-claude plugin marketplace add tapeback/plugins && claude plugin install tapeback@tapeback && claude mcp login plugin:tapeback:tapeback
+claude plugin marketplace add tapeback/plugins
+claude plugin install tapeback@tapeback
+claude mcp login plugin:tapeback:tapeback
 ```
 
 Adds the MCP server, `/tapeback:build`, `bug`, `moment`, `clip`, `recap`, `todos`, `decisions`, `for`, `import`, `ideas`, `ready`, `test` and `join`, plus a `tapeback` skill for the brief workflow a hook that adds a line to a call's notes when you commit work from it, and one that brings what you did on a brief on the website into your next message. Details: [claude-code/README.md](claude-code/README.md).

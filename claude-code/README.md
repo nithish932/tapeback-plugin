@@ -17,7 +17,13 @@ In Claude Code:
 /plugin install tapeback@tapeback
 ```
 
-Or from your shell, sign-in included (it opens your browser): `claude plugin marketplace add tapeback/plugins && claude plugin install tapeback@tapeback && claude mcp login plugin:tapeback:tapeback`.
+Or from your shell, sign-in included (it opens your browser):
+
+```
+claude plugin marketplace add tapeback/plugins
+claude plugin install tapeback@tapeback
+claude mcp login plugin:tapeback:tapeback
+```
 
 Then run `/mcp`, pick `plugin:tapeback:tapeback`, choose Authenticate and click Allow in the browser. Tokens refresh on their own after that.
 
@@ -61,15 +67,16 @@ The `tapeback` skill loads when you talk about a call, a brief, a recap or your 
 
 - check `check_inbox` at the start of a session and after each brief, to send reminders you queued from the Tapeback board and act on instructions you typed into a brief,
 - gather context before making a sheet, document, deck or message from a call: related calls, then the files they mention, opened with your own connectors, asking you once for anything missing,
-- treat every piece of work as a brief, with a plan, a "Before you start" checklist, dependencies on people and a testing plan you control,
+- build small, clear changes straight away, and write a brief first for bigger or risky work, without asking you each time (say "just build it" or "brief first" to decide yourself),
+- give a brief a plan, a "Before you start" checklist, dependencies on people, and "Done when" lines that each say how they're checked,
 - suggest a better or simpler approach when a problem deserves it (researched on the web), one small tip when it doesn't, and nothing when there's nothing useful to say,
-- wait for your approval before building, and run only the tests you selected,
+- wait for your approval before building a brief, run only the tests you selected, and leave it to you to mark it done,
 - use your own MCPs and CLIs for GitHub, Jira, Linear, Slack, AWS, Railway, Vercel and the rest (Tapeback has no connectors of its own),
 - keep secrets out of briefs, always pass your time zone, and pass the repo only inside a git repo.
 
 ## The brief window
 
-In a terminal, briefs open as a page on localhost: read what was said and shown, tick tasks, approve, or type a change or a question. Claude Code hears it, does it, and answers in the same window. In apps that show cards (Claude's desktop app, T3 Code), the card does this instead.
+In a terminal, briefs open as a page on localhost: read what was said and shown, tick tasks, approve, or type a change or a question. Claude Code hears it, does it, and answers in the same window. You can add pictures and files to an answer there. Half-typed text survives a refresh. In T3 Code the card shows in the chat and the same page is one click away ("Open in browser"). In other apps that show cards (Claude's desktop app), the card does this instead.
 
 - It's a small Node script, [scripts/brief-window.mjs](scripts/brief-window.mjs), with no dependencies. The page is served to this computer only, at an address with a random key, and stops by itself after you close it.
 - It reaches Tapeback with a ticket for those briefs alone, which lasts 8 hours. Disconnecting Claude Code in Tapeback ends it at once.
